@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #172033;
+  background: #f6f8fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.dark {
+  color: #edf3f8;
+  background: #101722;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(69, 97, 127, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(69, 97, 127, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .grid-bg {
+  background-image:
+    linear-gradient(rgba(237, 243, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237, 243, 248, 0.08) 1px, transparent 1px);
+}
