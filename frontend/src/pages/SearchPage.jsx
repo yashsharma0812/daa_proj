@@ -16,7 +16,7 @@ export function SearchPage({ sample, onResult }) {
   }
 
   return (
-    <div className="grid gap-5 xl:grid-cols-[420px_1fr]">
+    <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(320px,420px)_minmax(0,1fr)]">
       <Panel title="Search Inputs">
         <label className="text-sm font-semibold">Pattern</label>
         <input className="mt-2 w-full rounded-md border border-slate-200 bg-transparent px-3 py-2 dark:border-slate-700" value={pattern} onChange={(event) => setPattern(event.target.value)} />
@@ -24,10 +24,10 @@ export function SearchPage({ sample, onResult }) {
         <textarea className="mt-2 min-h-64 w-full rounded-md border border-slate-200 bg-transparent px-3 py-2 text-sm dark:border-slate-700" value={text} onChange={(event) => setText(event.target.value)} />
         <button className="mt-4 w-full rounded-md bg-coral px-4 py-2 font-bold text-white" onClick={run}>Search Pattern</button>
       </Panel>
-      <div className="space-y-5">
+      <div className="min-w-0 space-y-5">
         {result && (
           <>
-            <div className="grid gap-3 md:grid-cols-3">
+            <div className="grid min-w-0 gap-3 md:grid-cols-3">
               <Metric label="Best Runtime" value={result.best_algorithm} accent />
               <Metric label="Matches" value={result.results[0].match_count} />
               <Metric label="Pattern Length" value={pattern.length} />

@@ -10,8 +10,8 @@ const nav = [
 
 export function Layout({ active, setActive, dark, setDark, children }) {
   return (
-    <div className={`min-h-screen ${dark ? "dark bg-[#101722] text-slate-100" : "bg-cloud text-ink"}`}>
-      <div className="grid min-h-screen grid-cols-1 lg:grid-cols-[260px_1fr]">
+    <div className={`min-h-screen overflow-x-hidden ${dark ? "dark bg-[#101722] text-slate-100" : "bg-cloud text-ink"}`}>
+      <div className="grid min-h-screen min-w-0 grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="border-b border-slate-200/70 bg-white/80 px-4 py-4 backdrop-blur dark:border-slate-700 dark:bg-slate-950/70 lg:border-b-0 lg:border-r">
           <div className="flex items-center justify-between lg:block">
             <div>
@@ -47,7 +47,7 @@ export function Layout({ active, setActive, dark, setDark, children }) {
             })}
           </nav>
         </aside>
-        <main className="grid-bg min-w-0 p-4 md:p-6 lg:p-8">{children}</main>
+        <main className="grid-bg min-w-0 overflow-x-hidden p-4 md:p-6 lg:p-8">{children}</main>
       </div>
     </div>
   );

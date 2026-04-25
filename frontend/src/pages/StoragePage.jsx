@@ -21,7 +21,7 @@ export function StoragePage({ sample, onResult }) {
   }
 
   return (
-    <div className="grid gap-5 xl:grid-cols-[420px_1fr]">
+    <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(320px,420px)_minmax(0,1fr)]">
       <Panel
         title="Storage Inputs"
         actions={
@@ -34,7 +34,7 @@ export function StoragePage({ sample, onResult }) {
         <input className="mt-2 w-full accent-coral" type="range" min="10" max="150" value={capacity} onChange={(event) => setCapacity(event.target.value)} />
         <div className="mt-4 space-y-3">
           {files.map((file, index) => (
-            <div key={index} className="grid grid-cols-[1fr_70px_70px_36px] gap-2">
+            <div key={index} className="grid min-w-0 grid-cols-[minmax(0,1fr)_70px_70px_36px] gap-2">
               <input className="rounded-md border border-slate-200 bg-transparent px-2 py-2 text-sm dark:border-slate-700" value={file.name} onChange={(event) => update(index, "name", event.target.value)} />
               <input className="rounded-md border border-slate-200 bg-transparent px-2 py-2 text-sm dark:border-slate-700" type="number" value={file.size} onChange={(event) => update(index, "size", event.target.value)} />
               <input className="rounded-md border border-slate-200 bg-transparent px-2 py-2 text-sm dark:border-slate-700" type="number" value={file.value} onChange={(event) => update(index, "value", event.target.value)} />
@@ -46,10 +46,10 @@ export function StoragePage({ sample, onResult }) {
         </div>
         <button className="mt-4 w-full rounded-md bg-coral px-4 py-2 font-bold text-white" onClick={run}>Compare Algorithms</button>
       </Panel>
-      <div className="space-y-5">
+      <div className="min-w-0 space-y-5">
         {result && (
           <>
-            <div className="grid gap-3 md:grid-cols-3">
+            <div className="grid min-w-0 gap-3 md:grid-cols-3">
               <Metric label="Best Strategy" value={result.best_algorithm} accent />
               <Metric label="Optimal Value" value={Math.max(...result.results.map((row) => row.total_value))} />
               <Metric label="Capacity" value={`${capacity} GB`} />
